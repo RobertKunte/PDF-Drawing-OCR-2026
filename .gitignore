@@ -1,0 +1,25 @@
+# Output
+output/
+*.png
+*.jpg
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test drawings (keep structure, ignore large PDFs)
+# tests/test_drawings/*.pdf

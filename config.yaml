@@ -1,0 +1,33 @@
+# drawing-ocr Konfiguration
+
+engines:
+  tesseract:
+    enabled: true
+    lang: "deu+eng"
+    psm: 11   # 3=auto (default), 11=sparse text, 12=sparse+OSD — 11 besser fuer Zeichnungen
+
+  ollama:
+    enabled: false  # qwen2.5vl:3b/7b crashen auf Windows CPU (HTTP 500, bekannter Bug) — siehe memory/project_ollama_status.md
+    model: "qwen2.5vl:3b"
+    num_ctx: 2048
+    max_px: 800
+    base_url: "http://localhost:11434"
+    prompt: "Extract all text from this technical engineering drawing. Return only the recognized text, preserve layout where possible. The drawing may contain German text."
+
+  paddleocr:
+    enabled: false  # Windows paddlepaddle 3.x PIR/oneDNN crash — use rapidocr stattdessen
+    lang: "en"
+
+  rapidocr:
+    enabled: true
+    lang: "en"  # latinische Schrift (inkl. Deutsch) — via ONNX Runtime, kein paddlepaddle
+    use_textline_orientation: true  # erkennt gedrehte/vertikale Texte (Masslinien)
+
+# PDF to Image conversion
+pdf:
+  dpi: 600   # 600 statt 300 — kleine Zeichnungstexte (Masse, Toleranzen) profitieren deutlich
+
+# Output settings
+paths:
+  input: "./tests/test-drawings"
+  output: "./output"
