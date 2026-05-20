@@ -30,3 +30,4 @@ tests/test_drawings/
 PDF-Drawing-OCR-2026/tests/test-drawings/
 results/
 rolmocr_colab_tests/
+colab/rolmocr_colab.ipynb
