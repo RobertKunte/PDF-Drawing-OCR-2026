@@ -10,6 +10,7 @@ __pycache__/
 dist/
 build/
 .venv/
+*.venv
 venv/
 
 # IDE
@@ -21,5 +22,11 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Test drawings (keep structure, ignore large PDFs)
-# tests/test_drawings/*.pdf
+# Test drawings are PRIVATE and live only in Google Drive.
+# Never commit customer/engineering PDFs to GitHub.
+*.pdf
+tests/test-drawings/
+tests/test_drawings/
+PDF-Drawing-OCR-2026/tests/test-drawings/
+results/
+rolmocr_colab_tests/
